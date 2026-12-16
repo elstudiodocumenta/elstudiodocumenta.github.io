@@ -91,14 +91,14 @@
     p { margin-bottom: 1rem; color: var(--muted); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 0.85rem;
       margin-top: 1rem;
     }
     .pay-box {
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1rem;
+      padding: 1.1rem;
       text-align: center;
       background: #f8fafc;
     }
@@ -106,20 +106,26 @@
       display: block;
       color: var(--primary);
       margin-bottom: 0.35rem;
+      font-size: 1.05rem;
     }
     .pay-box span {
       display: block;
       font-size: 0.85rem;
       color: var(--muted);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
     }
     .pay-link {
       display: inline-block;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--accent);
       text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
     }
+    .pay-link:hover { text-decoration: underline; }
     footer {
       text-align: center;
       font-size: 0.85rem;
@@ -159,6 +165,11 @@
       </p>
       <div class="grid">
         <div class="pay-box">
+          <strong>Pago Móvil (Bs.)</strong>
+          <span>Banco: TU_BANCO · C.I.: V-00.000.000<br>Tel: 0414-0000000</span>
+          <button class="pay-link" onclick="copiarDatos('0102 04140000000 V00000000', this)">Copiar datos →</button>
+        </div>
+        <div class="pay-box">
           <strong>PayPal</strong>
           <span>Aportes internacionales</span>
           <a href="https://paypal.me" target="_blank" class="pay-link">Ir a PayPal →</a>
@@ -166,12 +177,12 @@
         <div class="pay-box">
           <strong>Zinli</strong>
           <span>Transferencia directa</span>
-          <a href="#zinli" class="pay-link">correo@tudominio.com</a>
+          <span style="color: var(--primary); font-weight: 600; margin-bottom: 0;">correo@tudominio.com</span>
         </div>
         <div class="pay-box">
           <strong>Binance Pay</strong>
           <span>USDT / Cripto</span>
-          <a href="#binance" class="pay-link">ID: TU_ID_BINANCE</a>
+          <span style="color: var(--primary); font-weight: 600; margin-bottom: 0;">ID: TU_ID_BINANCE</span>
         </div>
       </div>
     </section>
@@ -180,5 +191,14 @@
       © 2026 El Studio Documenta · Gabho Castillo
     </footer>
   </div>
+
+  <script>
+    function copiarDatos(texto, boton) {
+      navigator.clipboard.writeText(texto);
+      const original = boton.textContent;
+      boton.textContent = "¡Datos copiados!";
+      setTimeout(() => { boton.textContent = original; }, 2000);
+    }
+  </script>
 </body>
 </html>
