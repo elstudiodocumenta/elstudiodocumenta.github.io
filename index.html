@@ -156,32 +156,6 @@
       margin-bottom: 0;
     }
 
-    .about-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    .about-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--bg-badge);
-      flex-shrink: 0;
-    }
-
-    .about-header h2 {
-      margin-bottom: 2px;
-    }
-
-    .about-role {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
     /* Cuadrícula de aportes */
     .support-grid {
       display: grid;
@@ -259,7 +233,7 @@
 
   <main class="container">
     
-    <!-- Tarjeta Principal con el Logotipo -->
+    <!-- Tarjeta Principal solo con el Logotipo -->
     <section class="card hero">
       <img src="logo-el-studio.png" alt="El Studio Documenta" class="logo-hero">
       <div class="badge">Dirección Creativa</div>
@@ -274,15 +248,9 @@
       </div>
     </section>
 
-    <!-- Sobre este espacio -->
+    <!-- Sobre este espacio (sin foto de perfil) -->
     <section class="card">
-      <div class="about-header">
-        <img src="gabho-castillo.jpg" alt="Gabho Castillo" class="about-avatar">
-        <div>
-          <h2>Sobre este espacio</h2>
-          <div class="about-role">Gabho Castillo · Dirección Creativa</div>
-        </div>
-      </div>
+      <h2>Sobre este espacio</h2>
       <p>
         Soy <strong>Gabho Castillo</strong>. Desde <strong>El Studio Documenta</strong> creo proyectos y acompaño a otros artistas en sus iniciativas culturales, estructurando ideas, documentando procesos y construyendo rutas para llevar sus proyectos a la realidad.
       </p>
@@ -342,5 +310,4 @@
 
 </body>
 </html>
-
  
