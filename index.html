@@ -4,17 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>El Studio Documenta — Dirección Creativa</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #f4f7fb;
+      --bg-paper: #f4f3ef;
       --bg-card: #ffffff;
-      --bg-soft: #f8fafc;
-      --bg-badge: #e6eef8;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --primary: #17253b;
-      --primary-hover: #243857;
-      --border: #e2e8f0;
+      --ink: #111111;
+      --ink-soft: #333333;
+      --accent: #ffe600; /* Amarillo editorial alto contraste */
+      --accent-alt: #111111;
+      --border: 2px solid #111111;
+      --shadow: 5px 5px 0px #111111;
     }
 
     * {
@@ -24,131 +26,196 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding: 40px 20px;
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      line-height: 1.5;
+      padding: 32px 18px;
+      background-image: radial-gradient(#cfcdc6 1px, transparent 1px);
+      background-size: 20px 20px;
     }
 
     .container {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 28px;
     }
 
+    /* Barra superior tipo cabecera de revista */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: var(--border);
+      padding-bottom: 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: var(--ink);
+      margin-right: 6px;
+    }
+
+    /* Tarjetas estilo ficha editorial */
     .card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 32px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 32px;
     }
 
-    /* Cabecera / Hero */
-    .hero {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
+    /* Hero / Portada */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 28px;
       align-items: center;
     }
 
-    .avatar {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
+    .photo-frame {
+      border: var(--border);
+      padding: 6px;
+      background: var(--bg-paper);
+      transform: rotate(-1.5deg);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
-      border: 3px solid var(--bg-badge);
-      margin-bottom: 20px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      display: block;
+      filter: contrast(1.06);
     }
 
-    .badge {
-      display: inline-block;
-      background-color: var(--bg-badge);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
+    .photo-caption {
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
       text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
+      margin-top: 6px;
+      text-align: center;
+      color: var(--ink-soft);
     }
 
-    h1 {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-      margin-bottom: 10px;
-    }
-
-    .slogan {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text-muted);
+    .tag {
+      display: inline-block;
+      background-color: var(--ink);
+      color: #ffffff;
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
       margin-bottom: 14px;
     }
 
+    h1 {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .slogan {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    /* Subrayado en bloque estilo PlayGround */
+    mark {
+      background-color: var(--accent);
+      color: var(--ink);
+      padding: 1px 6px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
     .subtitle {
-      font-size: 15px;
-      color: var(--text-muted);
-      max-width: 520px;
-      margin-bottom: 28px;
+      font-size: 16px;
+      color: var(--ink-soft);
+      margin-bottom: 24px;
     }
 
     .actions {
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-      justify-content: center;
     }
 
     .btn {
       display: inline-block;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
+      padding: 12px 20px;
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
       text-decoration: none;
-      transition: all 0.2s ease;
+      border: var(--border);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
       cursor: pointer;
     }
 
     .btn-primary {
-      background-color: var(--primary);
+      background-color: var(--ink);
       color: #ffffff;
-      border: 1px solid var(--primary);
     }
 
     .btn-primary:hover {
-      background-color: var(--primary-hover);
+      background-color: var(--accent);
+      color: var(--ink);
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0px var(--ink);
     }
 
     .btn-outline {
-      background-color: #ffffff;
-      color: var(--text-main);
-      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--ink);
     }
 
     .btn-outline:hover {
-      background-color: var(--bg-soft);
+      background-color: var(--accent);
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0px var(--ink);
     }
 
-    /* Secciones */
+    /* Títulos de sección */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
     h2 {
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 700;
-      margin-bottom: 14px;
-      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .section-index {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     p {
-      font-size: 15px;
-      color: var(--text-muted);
+      font-size: 16px;
+      color: var(--ink-soft);
       margin-bottom: 14px;
     }
 
@@ -161,70 +228,87 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 16px;
-      margin-top: 22px;
+      margin-top: 20px;
     }
 
     .support-box {
-      background-color: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
+      background-color: var(--bg-paper);
+      border: var(--border);
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
+      justify-content: space-between;
     }
 
     .support-box h3 {
-      font-size: 15px;
+      font-family: 'Space Mono', monospace;
+      font-size: 14px;
       font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text-main);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 4px;
     }
 
     .support-box p {
-      font-size: 13px;
-      margin-bottom: 6px;
-      line-height: 1.5;
+      font-size: 14px;
+      margin-bottom: 10px;
+      line-height: 1.45;
     }
 
     .support-link {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--primary);
+      align-self: flex-start;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
+      background-color: var(--accent);
+      border: 1.5px solid var(--ink);
+      padding: 4px 10px;
       text-decoration: none;
-      margin-top: 4px;
-      background: none;
-      border: none;
       cursor: pointer;
     }
 
     .support-link:hover {
-      text-decoration: underline;
+      background-color: var(--ink);
+      color: #ffffff;
     }
 
     .bold-data {
-      font-weight: 600;
-      color: var(--text-main);
+      font-family: 'Space Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     footer {
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 8px;
+      border-top: var(--border);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-soft);
     }
 
-    @media (max-width: 600px) {
-      .card {
-        padding: 28px 20px;
+    @media (max-width: 640px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .photo-frame {
+        max-width: 150px;
+      }
+      h1 {
+        font-size: 32px;
       }
       .support-grid {
         grid-template-columns: 1fr;
       }
-      h1 {
-        font-size: 26px;
+      footer {
+        flex-direction: column;
+        gap: 6px;
       }
     }
   </style>
@@ -232,27 +316,46 @@
 <body>
 
   <main class="container">
-    
-    <!-- Tarjeta Principal -->
-    <section class="card hero">
-      <img src="gabho-castillo.jpg" alt="Gabho Castillo" class="avatar">
-      <div class="badge">Dirección Creativa</div>
-      <h1>El Studio Documenta</h1>
-      <div class="slogan">Registramos procesos, construimos historias.</div>
-      <p class="subtitle">
-        Acompañamiento estratégico, investigación y registro de procesos para proyectos artísticos y culturales.
-      </p>
-      <div class="actions">
-        <a href="#blog" class="btn btn-primary">Leer el Blog / Crónicas</a>
-        <a href="#apoyar" class="btn btn-outline">Apoyar Proyecto</a>
+
+    <!-- Cabecera de archivo -->
+    <div class="topbar">
+      <span><span class="status-dot"></span>Archivo Cultural // 2026</span>
+      <span>Caracas · Venezuela</span>
+    </div>
+
+    <!-- Portada Principal -->
+    <section class="card">
+      <div class="hero-grid">
+        <div class="photo-frame">
+          <img src="gabho-castillo.jpg" alt="Gabho Castillo">
+          <div class="photo-caption">Dir. Gabho Castillo</div>
+        </div>
+
+        <div>
+          <div class="tag">Dirección Creativa</div>
+          <h1>El Studio Documenta</h1>
+          <div class="slogan">
+            <mark>Registramos procesos,</mark> construimos historias.
+          </div>
+          <p class="subtitle">
+            Acompañamiento estratégico, investigación y registro de procesos para proyectos artísticos y culturales.
+          </p>
+          <div class="actions">
+            <a href="#blog" class="btn btn-primary">Leer Crónicas →</a>
+            <a href="#apoyar" class="btn btn-outline">Apoyar Proyecto</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Sobre este espacio -->
     <section class="card">
-      <h2>Sobre este espacio</h2>
+      <div class="section-header">
+        <h2>Sobre este espacio</h2>
+        <span class="section-index">[01]</span>
+      </div>
       <p>
-        Soy <strong>Gabho Castillo</strong>. Desde <strong>El Studio Documenta</strong> creo proyectos y acompaño a otros artistas en sus iniciativas culturales, estructurando ideas, documentando procesos y construyendo rutas para llevar sus proyectos a la realidad.
+        Soy <strong>Gabho Castillo</strong>. Desde <strong>El Studio Documenta</strong> creo proyectos y acompaño a otros artistas en sus iniciativas culturales, <mark>estructurando ideas, documentando procesos</mark> y construyendo rutas para llevar sus proyectos a la realidad.
       </p>
       <p>
         En nuestro blog compartimos crónicas, ensayos visuales, herramientas de gestión y avances de nuestras campañas culturales.
@@ -261,52 +364,33 @@
 
     <!-- Apoya nuestras campañas -->
     <section class="card" id="apoyar">
-      <h2>Apoya nuestras campañas y proyectos</h2>
+      <div class="section-header">
+        <h2>Apoya nuestras campañas</h2>
+        <span class="section-index">[02]</span>
+      </div>
       <p>
         Si deseas respaldar el desarrollo de nuestras investigaciones y proyectos artísticos, puedes hacerlo a través de cualquiera de estas vías directas:
       </p>
 
       <div class="support-grid">
         <div class="support-box">
-          <h3>Pago Móvil (Bs.)</h3>
-          <p>Banco: TU_BANCO · C.I.: V-00.000.000<br>Tel: 0414-0000000</p>
+          <div>
+            <h3>Pago Móvil (Bs.)</h3>
+            <p>Banco: TU_BANCO<br>C.I.: V-00.000.000<br>Tel: 0414-0000000</p>
+          </div>
           <button class="support-link" onclick="copiarPagoMovil()">Copiar datos →</button>
         </div>
 
         <div class="support-box">
-          <h3>PayPal</h3>
-          <p>Aportes internacionales</p>
+          <div>
+            <h3>PayPal</h3>
+            <p>Aportes internacionales para producción e investigación.</p>
+          </div>
           <a href="#" target="_blank" class="support-link">Ir a PayPal →</a>
         </div>
 
         <div class="support-box">
-          <h3>Zinli</h3>
-          <p>Transferencia directa</p>
-          <p class="bold-data">correo@tudominio.com</p>
-        </div>
-
-        <div class="support-box">
-          <h3>Binance Pay</h3>
-          <p>USDT / Cripto</p>
-          <p class="bold-data">ID: TU_ID_BINANCE</p>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      © 2026 El Studio Documenta · Gabho Castillo
-    </footer>
-
-  </main>
-
-  <script>
-    function copiarPagoMovil() {
-      const datos = "Banco: TU_BANCO | CI: V-00.000.000 | Tel: 0414-0000000";
-      navigator.clipboard.writeText(datos).then(() => {
-        alert("Datos de Pago Móvil copiados al portapapeles");
-      });
-    }
-  </script>
-
-</body>
-</html>
+          <div>
+            <h3>Zinli</h3>
+            <p>Transferencia directa</p>
+          </div>
