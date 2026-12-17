@@ -216,6 +216,15 @@
       margin-top: 8px;
     }
 
+    .footer-links {
+      margin-bottom: 6px;
+    }
+
+    .footer-links a {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
     @media (max-width: 600px) {
       .card {
         padding: 28px 20px;
@@ -244,6 +253,7 @@
       </p>
       <div class="actions">
         <a href="#blog" class="btn btn-primary">Leer el Blog / Crónicas</a>
+        <a href="https://carrd.co" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Proyectos</a>
         <a href="#apoyar" class="btn btn-outline">Apoyar Proyecto</a>
       </div>
     </section>
@@ -268,8 +278,8 @@
 
       <div class="support-grid">
         <div class="support-box">
-          <h3>Pago Móvil (Bs.)</h3>
-          <p>Banco: TU_BANCO · C.I.: V-15.129.197<br>Tel: 0414-3380975</p>
+          <h3>Banco de Venezuela (0102)</h3>
+          <p>Cuenta: <strong>01020399610000031480</strong><br>C.I.: V-15.129.197 · Tel: 0414-3380975</p>
           <button class="support-link" onclick="copiarPagoMovil()">Copiar datos →</button>
         </div>
 
@@ -293,26 +303,25 @@
       </div>
     </section>
 
-   <footer>
-  <div class="footer-links">
-    <a href="mailto:elstudiodocumenta@gmail.com">elstudiodocumenta@gmail.com</a>
-    <span>·</span>
-    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram (@the_gabho)</a>
-  </div>
-  <div>© 2026 El Studio Documenta · Gabho Castillo</div>
-</footer>
+    <footer>
+      <div class="footer-links">
+        <a href="mailto:elstudiodocumenta@gmail.com">elstudiodocumenta@gmail.com</a>
+        <span>·</span>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram (@the_gabho)</a>
+      </div>
+      <div>© 2026 El Studio Documenta · Gabho Castillo</div>
+    </footer>
 
   </main>
 
   <script>
     function copiarPagoMovil() {
-      const datos = "Banco: TU_BANCO | CI: V-00.000.000 | Tel: 0414-0000000";
+      const datos = "Banco de Venezuela (0102) | Cuenta: 01020399610000031480 | CI: V-15.129.197 | Tel: 0414-3380975";
       navigator.clipboard.writeText(datos).then(() => {
-        alert("Datos de Pago Móvil copiados al portapapeles");
+        alert("Datos de Banco de Venezuela y Pago Móvil copiados al portapapeles");
       });
     }
   </script>
 
 </body>
 </html>
- 
