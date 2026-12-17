@@ -3,15 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Gabho | Datos de Pago y Contacto</title>
+    <title>El Studio Documenta · Gabho Castillo</title>
     <style>
         :root {
-            --bdv-red: #D6001C;
-            --bdv-blue: #0033A0;
-            --bg-color: #f4f6f9;
-            --card-bg: #ffffff;
-            --text-main: #1f2937;
+            --bg-page: #f5f7fa;
+            --bg-card: #ffffff;
+            --bg-box: #fafafa;
+            --border-color: #e5e7eb;
+            --text-main: #111827;
+            --text-body: #4b5563;
             --text-muted: #6b7280;
+            --link-color: #1d4ed8;
+            --bdv-red: #D6001C;
         }
 
         * {
@@ -22,252 +25,282 @@
         }
 
         body {
-            background-color: var(--bg-color);
+            background-color: var(--bg-page);
             color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
+            line-height: 1.6;
+            padding: 32px 16px;
         }
 
-        .container {
-            background-color: var(--card-bg);
-            max-width: 420px;
-            width: 100%;
+        .wrapper {
+            max-width: 740px;
+            margin: 0 auto;
+        }
+
+        /* Tarjeta de Presentación Superior */
+        .hero-card {
+            background: var(--bg-card);
             border-radius: 16px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-            overflow: hidden;
+            padding: 36px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            margin-bottom: 24px;
             text-align: center;
         }
 
-        .header {
-            background: linear-gradient(135deg, var(--bdv-red), #a80015);
-            color: white;
-            padding: 30px 20px 25px;
-        }
-
-        .profile-photo {
-            width: 100px;
-            height: 100px;
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 72px;
+            height: 72px;
             border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid rgba(255, 255, 255, 0.9);
-            margin-bottom: 12px;
-            background-color: #e5e7eb;
-        }
-
-        .header h1 {
-            font-size: 1.5rem;
+            background: #111827;
+            color: #ffffff;
             font-weight: 700;
-            letter-spacing: 0.5px;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
         }
 
-        .header p {
-            font-size: 0.9rem;
-            opacity: 0.9;
-            margin-top: 4px;
-        }
-
-        .content {
-            padding: 24px 20px;
-        }
-
-        .bank-card {
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 18px;
-            margin-bottom: 20px;
-            background-color: #fafafa;
-            text-align: left;
-        }
-
-        .bank-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid #e5e7eb;
-            padding-bottom: 12px;
-            margin-bottom: 14px;
-        }
-
-        .bank-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .hero-card h1 {
+            font-size: 1.75rem;
             font-weight: 700;
-            color: var(--bdv-red);
-            font-size: 1.05rem;
-        }
-
-        .bank-badge {
-            background-color: var(--bdv-blue);
-            color: white;
-            font-size: 0.75rem;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-weight: 600;
-        }
-
-        .data-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .data-row:last-child {
-            margin-bottom: 0;
-        }
-
-        .data-label {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            display: block;
-        }
-
-        .data-value {
-            font-size: 0.95rem;
-            font-weight: 600;
             color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .hero-card p {
+            font-size: 0.98rem;
+            color: var(--text-body);
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        /* Tarjeta de Campañas y Pagos */
+        .support-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 36px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            margin-bottom: 28px;
+        }
+
+        .support-card h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .support-intro {
+            font-size: 0.95rem;
+            color: var(--text-body);
+            margin-bottom: 24px;
+        }
+
+        .grid-payments {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .pay-box {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px 18px;
+            text-align: center;
+            background: var(--bg-box);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pay-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .bdv-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--bdv-red);
+            display: inline-block;
+        }
+
+        .pay-detail {
+            font-size: 0.86rem;
+            color: var(--text-body);
+            margin: 2px 0;
             word-break: break-all;
         }
 
-        .copy-btn {
-            background-color: #eef2ff;
-            color: var(--bdv-blue);
+        .pay-action {
+            margin-top: 12px;
+            background: none;
             border: none;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.8rem;
+            color: var(--text-main);
             font-weight: 600;
+            font-size: 0.9rem;
             cursor: pointer;
-            transition: background 0.2s;
-            flex-shrink: 0;
-            margin-left: 10px;
-        }
-
-        .copy-btn:hover {
-            background-color: #dbeafe;
-        }
-
-        .ig-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            width: 100%;
-            padding: 14px;
-            border-radius: 12px;
             text-decoration: none;
-            color: white;
-            font-weight: 600;
-            font-size: 1rem;
-            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-            box-shadow: 0 4px 12px rgba(220, 39, 67, 0.25);
-            transition: transform 0.2s;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: background 0.2s;
         }
 
-        .ig-btn:hover {
-            transform: translateY(-2px);
+        .pay-action:hover {
+            background: #e5e7eb;
         }
 
+        /* Pie de página */
+        footer {
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-body);
+            padding-bottom: 20px;
+        }
+
+        footer a {
+            color: var(--link-color);
+            text-decoration: underline;
+        }
+
+        footer p {
+            margin-top: 6px;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+        }
+
+        /* Notificación flotante de copiado */
         .toast {
             position: fixed;
-            bottom: 20px;
+            bottom: 24px;
             left: 50%;
             transform: translateX(-50%);
-            background-color: #111827;
-            color: white;
+            background: #111827;
+            color: #ffffff;
             padding: 10px 20px;
             border-radius: 8px;
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s;
+            transition: opacity 0.25s ease;
         }
 
         .toast.show {
             opacity: 1;
         }
+
+        @media (max-width: 520px) {
+            .hero-card, .support-card {
+                padding: 24px 18px;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- Encabezado con Foto y Nombre -->
-        <div class="header">
-            <!-- Reemplaza el src con la ruta de tu foto o logo personal -->
-            <img src="https://placeholder.com" alt="Foto de The Gabho" class="profile-photo">
-            <h1>The Gabho</h1>
-            <p>Información de Pago y Contacto</p>
-        </div>
+    <main class="wrapper">
+        <!-- Encabezado Principal -->
+        <header class="hero-card">
+            <!-- Si tienes una imagen de logo o foto en tu repositorio, reemplaza el div por:
+                 <img src="tu-logo.png" alt="El Studio Documenta" style="width:84px; height:84px; border-radius:50%; object-fit:cover; margin-bottom:14px;"> -->
+            <div class="logo-badge">ESD</div>
+            <h1>El Studio Documenta</h1>
+            <p>Investigación, narrativa visual y proyectos artísticos independientes por Gabho Castillo.</p>
+        </header>
 
-        <div class="content">
-            <!-- Tarjeta de Datos Bancarios -->
-            <div class="bank-card">
-                <div class="bank-header">
-                    <div class="bank-logo">
-                        <!-- Icono SVG estilo institucional Banco de Venezuela -->
-                        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://w3.org">
-                            <rect width="32" height="32" rx="6" fill="#D6001C"/>
-                            <path d="M8 10L16 23L24 10H19.5L16 16.5L12.5 10H8Z" fill="white"/>
-                        </svg>
-                        <span>Banco de Venezuela</span>
+        <!-- Sección de Apoyo y Datos Bancarios -->
+        <section class="support-card">
+            <h2>Apoya nuestras campañas y proyectos</h2>
+            <p class="support-intro">
+                Si deseas respaldar el desarrollo de nuestras investigaciones y proyectos artísticos, puedes hacerlo a través de cualquiera de estas vías directas:
+            </p>
+
+            <div class="grid-payments">
+                <!-- Banco de Venezuela -->
+                <div class="pay-box">
+                    <div class="pay-title">
+                        <span class="bdv-dot"></span>
+                        Banco de Venezuela (0102)
                     </div>
-                    <span class="bank-badge">Código 0102</span>
+                    <div class="pay-detail">Cuenta: <strong>01020399610000031480</strong></div>
+                    <div class="pay-detail">C.I.: <strong>V-15.129.197</strong></div>
+                    <button class="pay-action" id="btn-bdv" onclick="copiarBDV()">Copiar datos →</button>
                 </div>
 
-                <div class="data-row">
-                    <div>
-                        <span class="data-label">Número de Cuenta</span>
-                        <span class="data-value" id="cuenta">01020399610000031480</span>
-                    </div>
-                    <button class="copy-btn" onclick="copiarTexto('01020399610000031480')">Copiar</button>
+                <!-- PayPal -->
+                <div class="pay-box">
+                    <div class="pay-title">PayPal</div>
+                    <div class="pay-detail">Aportes internacionales</div>
+                    <a href="https://paypal.me" target="_blank" rel="noopener noreferrer" class="pay-action">
+                        Ir a PayPal →
+                    </a>
                 </div>
 
-                <div class="data-row">
-                    <div>
-                        <span class="data-label">Cédula de Identidad</span>
-                        <span class="data-value" id="cedula">15129197</span>
-                    </div>
-                    <button class="copy-btn" onclick="copiarTexto('15129197')">Copiar</button>
+                <!-- Zinli -->
+                <div class="pay-box">
+                    <div class="pay-title">Zinli</div>
+                    <div class="pay-detail">Transferencia directa</div>
+                    <button class="pay-action" onclick="copiarTexto('elstudiodocumenta@gmail.com', 'Correo Zinli copiado')">
+                        elstudiodocumenta@gmail.com
+                    </button>
                 </div>
 
-                <div class="data-row">
-                    <div>
-                        <span class="data-label">Banco</span>
-                        <span class="data-value">0102 - Banco de Venezuela</span>
-                    </div>
-                    <button class="copy-btn" onclick="copiarTexto('0102')">Copiar</button>
+                <!-- Binance Pay -->
+                <div class="pay-box">
+                    <div class="pay-title">Binance Pay</div>
+                    <div class="pay-detail">USDT / Cripto</div>
+                    <div class="pay-detail"><strong>ID: TU_ID_BINANCE</strong></div>
                 </div>
             </div>
+        </section>
 
-            <!-- Botón de Contacto Instagram -->
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="ig-btn">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                </svg>
-                <span>Contactar en Instagram (@thegabho)</span>
-            </a>
-        </div>
-    </div>
+        <!-- Pie de Página con Enlaces Directos -->
+        <footer>
+            <a href="mailto:elstudiodocumenta@https://gmail.com">elstudiodocumenta@gmail.com</a>
+            ·
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram (@the_gabho)</a>
+            <p>© 2026 El Studio Documenta · Gabho Castillo</p>
+        </footer>
+    </main>
 
-    <div id="toast" class="toast">¡Copiado al portapapeles!</div>
+    <div id="toast" class="toast">¡Datos copiados al portapapeles!</div>
 
     <script>
-        function copiarTexto(texto) {
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById('toast');
+            toast.textContent = mensaje;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2200);
+        }
+
+        function copiarBDV() {
+            const texto = "Banco de Venezuela (0102)\nCuenta: 01020399610000031480\nCI: 15129197";
             navigator.clipboard.writeText(texto).then(() => {
-                const toast = document.getElementById('toast');
-                toast.classList.add('show');
+                const btn = document.getElementById('btn-bdv');
+                btn.textContent = "¡Datos copiados! ✓";
+                mostrarToast("Datos del Banco de Venezuela copiados");
                 setTimeout(() => {
-                    toast.classList.remove('show');
-                }, 2000);
+                    btn.textContent = "Copiar datos →";
+                }, 2500);
+            });
+        }
+
+        function copiarTexto(valor, aviso) {
+            navigator.clipboard.writeText(valor).then(() => {
+                mostrarToast(aviso);
             });
         }
     </script>
+
 </body>
 </html>
- 
