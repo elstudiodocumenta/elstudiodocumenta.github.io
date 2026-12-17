@@ -1,318 +1,273 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El Studio Documenta — Dirección Creativa</title>
-  <style>
-    :root {
-      --bg-page: #f4f7fb;
-      --bg-card: #ffffff;
-      --bg-soft: #f8fafc;
-      --bg-badge: #e6eef8;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --primary: #17253b;
-      --primary-hover: #243857;
-      --border: #e2e8f0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gabho | Datos de Pago y Contacto</title>
+    <style>
+        :root {
+            --bdv-red: #D6001C;
+            --bdv-blue: #0033A0;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding: 40px 20px;
-    }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
+        .container {
+            background-color: var(--card-bg);
+            max-width: 420px;
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            text-align: center;
+        }
 
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 40px 32px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
-    }
+        .header {
+            background: linear-gradient(135deg, var(--bdv-red), #a80015);
+            color: white;
+            padding: 30px 20px 25px;
+        }
 
-    /* Cabecera / Hero */
-    .hero {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+        .profile-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.9);
+            margin-bottom: 12px;
+            background-color: #e5e7eb;
+        }
 
-    .logo-hero {
-      width: 168px;
-      height: 112px; /* Proporción 3:2 exacta */
-      border-radius: 14px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      margin-bottom: 22px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-    }
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
 
-    .badge {
-      display: inline-block;
-      background-color: var(--bg-badge);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
 
-    h1 {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
-      margin-bottom: 10px;
-    }
+        .content {
+            padding: 24px 20px;
+        }
 
-    .slogan {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
+        .bank-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+            text-align: left;
+        }
 
-    .subtitle {
-      font-size: 15px;
-      color: var(--text-muted);
-      max-width: 520px;
-      margin-bottom: 28px;
-    }
+        .bank-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
 
-    .actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+        .bank-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            color: var(--bdv-red);
+            font-size: 1.05rem;
+        }
 
-    .btn {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
+        .bank-badge {
+            background-color: var(--bdv-blue);
+            color: white;
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
 
-    .btn-primary {
-      background-color: var(--primary);
-      color: #ffffff;
-      border: 1px solid var(--primary);
-    }
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
 
-    .btn-primary:hover {
-      background-color: var(--primary-hover);
-    }
+        .data-row:last-child {
+            margin-bottom: 0;
+        }
 
-    .btn-outline {
-      background-color: #ffffff;
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
+        .data-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: block;
+        }
 
-    .btn-outline:hover {
-      background-color: var(--bg-soft);
-    }
+        .data-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            word-break: break-all;
+        }
 
-    /* Secciones */
-    h2 {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: var(--text-main);
-    }
+        .copy-btn {
+            background-color: #eef2ff;
+            color: var(--bdv-blue);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            flex-shrink: 0;
+            margin-left: 10px;
+        }
 
-    p {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
+        .copy-btn:hover {
+            background-color: #dbeafe;
+        }
 
-    p:last-child {
-      margin-bottom: 0;
-    }
+        .ig-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            box-shadow: 0 4px 12px rgba(220, 39, 67, 0.25);
+            transition: transform 0.2s;
+        }
 
-    /* Cuadrícula de aportes */
-    .support-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 22px;
-    }
+        .ig-btn:hover {
+            transform: translateY(-2px);
+        }
 
-    .support-box {
-      background-color: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-    }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #111827;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
 
-    .support-box h3 {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text-main);
-    }
-
-    .support-box p {
-      font-size: 13px;
-      margin-bottom: 6px;
-      line-height: 1.5;
-    }
-
-    .support-link {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--primary);
-      text-decoration: none;
-      margin-top: 4px;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    .support-link:hover {
-      text-decoration: underline;
-    }
-
-    .bold-data {
-      font-weight: 600;
-      color: var(--text-main);
-    }
-
-    footer {
-      text-align: center;
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 8px;
-    }
-
-    @media (max-width: 600px) {
-      .card {
-        padding: 28px 20px;
-      }
-      .support-grid {
-        grid-template-columns: 1fr;
-      }
-      h1 {
-        font-size: 26px;
-      }
-    }
-  </style>
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
 </head>
 <body>
 
-  <main class="container">
-    
-    <!-- Tarjeta Principal solo con el Logotipo -->
-    <section class="card hero">
-      <img src="logo-el-studio.png" alt="El Studio Documenta" class="logo-hero">
-      <div class="badge">Dirección Creativa</div>
-      <h1>El Studio Documenta</h1>
-      <div class="slogan">Registramos procesos, construimos historias.</div>
-      <p class="subtitle">
-        Acompañamiento estratégico, investigación y registro de procesos para proyectos artísticos y culturales.
-      </p>
-      <div class="actions">
-        <a href="#blog" class="btn btn-primary">Leer el Blog / Crónicas</a>
-        <a href="#apoyar" class="btn btn-outline">Apoyar Proyecto</a>
-      </div>
-    </section>
-
-    <!-- Sobre este espacio (sin foto de perfil) -->
-    <section class="card">
-      <h2>Sobre este espacio</h2>
-      <p>
-        Soy <strong>Gabho Castillo</strong>. Desde <strong>El Studio Documenta</strong> creo proyectos y acompaño a otros artistas en sus iniciativas culturales, estructurando ideas, documentando procesos y construyendo rutas para llevar sus proyectos a la realidad.
-      </p>
-      <p>
-        En nuestro blog compartimos crónicas, ensayos visuales, herramientas de gestión y avances de nuestras campañas culturales.
-      </p>
-    </section>
-
-    <!-- Apoya nuestras campañas -->
-    <section class="card" id="apoyar">
-      <h2>Apoya nuestras campañas y proyectos</h2>
-      <p>
-        Si deseas respaldar el desarrollo de nuestras investigaciones y proyectos artísticos, puedes hacerlo a través de cualquiera de estas vías directas:
-      </p>
-
-      <div class="support-grid">
-        <div class="support-box">
-          <h3>Pago Móvil (Bs.)</h3>
-          <p>Banco: TU_BANCO · C.I.: V-00.000.000<br>Tel: 0414-0000000</p>
-          <button class="support-link" onclick="copiarPagoMovil()">Copiar datos →</button>
+    <div class="container">
+        <!-- Encabezado con Foto y Nombre -->
+        <div class="header">
+            <!-- Reemplaza el src con la ruta de tu foto o logo personal -->
+            <img src="https://placeholder.com" alt="Foto de The Gabho" class="profile-photo">
+            <h1>The Gabho</h1>
+            <p>Información de Pago y Contacto</p>
         </div>
 
-        <div class="support-box">
-          <h3>PayPal</h3>
-          <p>Aportes internacionales</p>
-          <a href="#" target="_blank" class="support-link">Ir a PayPal →</a>
+        <div class="content">
+            <!-- Tarjeta de Datos Bancarios -->
+            <div class="bank-card">
+                <div class="bank-header">
+                    <div class="bank-logo">
+                        <!-- Icono SVG estilo institucional Banco de Venezuela -->
+                        <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://w3.org">
+                            <rect width="32" height="32" rx="6" fill="#D6001C"/>
+                            <path d="M8 10L16 23L24 10H19.5L16 16.5L12.5 10H8Z" fill="white"/>
+                        </svg>
+                        <span>Banco de Venezuela</span>
+                    </div>
+                    <span class="bank-badge">Código 0102</span>
+                </div>
+
+                <div class="data-row">
+                    <div>
+                        <span class="data-label">Número de Cuenta</span>
+                        <span class="data-value" id="cuenta">01020399610000031480</span>
+                    </div>
+                    <button class="copy-btn" onclick="copiarTexto('01020399610000031480')">Copiar</button>
+                </div>
+
+                <div class="data-row">
+                    <div>
+                        <span class="data-label">Cédula de Identidad</span>
+                        <span class="data-value" id="cedula">15129197</span>
+                    </div>
+                    <button class="copy-btn" onclick="copiarTexto('15129197')">Copiar</button>
+                </div>
+
+                <div class="data-row">
+                    <div>
+                        <span class="data-label">Banco</span>
+                        <span class="data-value">0102 - Banco de Venezuela</span>
+                    </div>
+                    <button class="copy-btn" onclick="copiarTexto('0102')">Copiar</button>
+                </div>
+            </div>
+
+            <!-- Botón de Contacto Instagram -->
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="ig-btn">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span>Contactar en Instagram (@thegabho)</span>
+            </a>
         </div>
+    </div>
 
-        <div class="support-box">
-          <h3>Zinli</h3>
-          <p>Transferencia directa</p>
-          <p class="bold-data">correo@tudominio.com</p>
-        </div>
+    <div id="toast" class="toast">¡Copiado al portapapeles!</div>
 
-        <div class="support-box">
-          <h3>Binance Pay</h3>
-          <p>USDT / Cripto</p>
-          <p class="bold-data">ID: TU_ID_BINANCE</p>
-        </div>
-      </div>
-    </section>
-
-   <footer>
-  <div class="footer-links">
-    <a href="mailto:elstudiodocumenta@gmail.com">elstudiodocumenta@gmail.com</a>
-    <span>·</span>
-    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram (@the_gabho)</a>
-  </div>
-  <div>© 2026 El Studio Documenta · Gabho Castillo</div>
-</footer>
-
-  </main>
-
-  <script>
-    function copiarPagoMovil() {
-      const datos = "Banco: Banco Venezuela 0102 | CI: V-15.129.197 | Tel: 0414-3380975";
-      navigator.clipboard.writeText(datos).then(() => {
-        alert("Datos de Pago Móvil copiados al portapapeles");
-      });
-    }
-  </script>
-
+    <script>
+        function copiarTexto(texto) {
+            navigator.clipboard.writeText(texto).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 2000);
+            });
+        }
+    </script>
 </body>
 </html>
  
