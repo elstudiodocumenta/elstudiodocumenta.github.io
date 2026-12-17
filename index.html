@@ -1,306 +1,318 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Studio Documenta · Gabho Castillo</title>
-    <style>
-        :root {
-            --bg-page: #f5f7fa;
-            --bg-card: #ffffff;
-            --bg-box: #fafafa;
-            --border-color: #e5e7eb;
-            --text-main: #111827;
-            --text-body: #4b5563;
-            --text-muted: #6b7280;
-            --link-color: #1d4ed8;
-            --bdv-red: #D6001C;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Studio Documenta — Dirección Creativa</title>
+  <style>
+    :root {
+      --bg-page: #f4f7fb;
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
+      --bg-badge: #e6eef8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #17253b;
+      --primary-hover: #243857;
+      --border: #e2e8f0;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            background-color: var(--bg-page);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding: 32px 16px;
-        }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
 
-        .wrapper {
-            max-width: 740px;
-            margin: 0 auto;
-        }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
 
-        /* Tarjeta de Presentación Superior */
-        .hero-card {
-            background: var(--bg-card);
-            border-radius: 16px;
-            padding: 36px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-            margin-bottom: 24px;
-            text-align: center;
-        }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+    }
 
-        .logo-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
-            background: #111827;
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 1.4rem;
-            letter-spacing: 1px;
-            margin-bottom: 16px;
-        }
+    /* Cabecera / Hero */
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
-        .hero-card h1 {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 8px;
-        }
+    .logo-hero {
+      width: 168px;
+      height: 112px; /* Proporción 3:2 exacta */
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
 
-        .hero-card p {
-            font-size: 0.98rem;
-            color: var(--text-body);
-            max-width: 540px;
-            margin: 0 auto;
-        }
+    .badge {
+      display: inline-block;
+      background-color: var(--bg-badge);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
 
-        /* Tarjeta de Campañas y Pagos */
-        .support-card {
-            background: var(--bg-card);
-            border-radius: 16px;
-            padding: 36px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-            margin-bottom: 28px;
-        }
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
 
-        .support-card h2 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 10px;
-            color: var(--text-main);
-        }
+    .slogan {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
 
-        .support-intro {
-            font-size: 0.95rem;
-            color: var(--text-body);
-            margin-bottom: 24px;
-        }
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 28px;
+    }
 
-        .grid-payments {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 16px;
-        }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
 
-        .pay-box {
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 22px 18px;
-            text-align: center;
-            background: var(--bg-box);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
 
-        .pay-title {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 700;
-            font-size: 1rem;
-            color: var(--text-main);
-            margin-bottom: 8px;
-        }
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+    }
 
-        .bdv-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background-color: var(--bdv-red);
-            display: inline-block;
-        }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
 
-        .pay-detail {
-            font-size: 0.86rem;
-            color: var(--text-body);
-            margin: 2px 0;
-            word-break: break-all;
-        }
+    .btn-outline {
+      background-color: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
 
-        .pay-action {
-            margin-top: 12px;
-            background: none;
-            border: none;
-            color: var(--text-main);
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            text-decoration: none;
-            padding: 4px 8px;
-            border-radius: 6px;
-            transition: background 0.2s;
-        }
+    .btn-outline:hover {
+      background-color: var(--bg-soft);
+    }
 
-        .pay-action:hover {
-            background: #e5e7eb;
-        }
+    /* Secciones */
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
 
-        /* Pie de página */
-        footer {
-            text-align: center;
-            font-size: 0.88rem;
-            color: var(--text-body);
-            padding-bottom: 20px;
-        }
+    p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
 
-        footer a {
-            color: var(--link-color);
-            text-decoration: underline;
-        }
+    p:last-child {
+      margin-bottom: 0;
+    }
 
-        footer p {
-            margin-top: 6px;
-            color: var(--text-muted);
-            font-size: 0.84rem;
-        }
+    /* Cuadrícula de aportes */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
 
-        /* Notificación flotante de copiado */
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #111827;
-            color: #ffffff;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-size: 0.88rem;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.25s ease;
-        }
+    .support-box {
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
 
-        .toast.show {
-            opacity: 1;
-        }
+    .support-box h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
 
-        @media (max-width: 520px) {
-            .hero-card, .support-card {
-                padding: 24px 18px;
-            }
-        }
-    </style>
+    .support-box p {
+      font-size: 13px;
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .support-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      margin-top: 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .support-link:hover {
+      text-decoration: underline;
+    }
+
+    .bold-data {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 28px 20px;
+      }
+      .support-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <main class="wrapper">
-        <!-- Encabezado Principal -->
-        <header class="hero-card">
-            <!-- Si tienes una imagen de logo o foto en tu repositorio, reemplaza el div por:
-                 <img src="tu-logo.png" alt="El Studio Documenta" style="width:84px; height:84px; border-radius:50%; object-fit:cover; margin-bottom:14px;"> -->
-            <div class="logo-badge">ESD</div>
-            <h1>El Studio Documenta</h1>
-            <p>Investigación, narrativa visual y proyectos artísticos independientes por Gabho Castillo.</p>
-        </header>
+  <main class="container">
+    
+    <!-- Tarjeta Principal solo con el Logotipo -->
+    <section class="card hero">
+      <img src="logo-el-studio.png" alt="El Studio Documenta" class="logo-hero">
+      <div class="badge">Dirección Creativa</div>
+      <h1>El Studio Documenta</h1>
+      <div class="slogan">Registramos procesos, construimos historias.</div>
+      <p class="subtitle">
+        Acompañamiento estratégico, investigación y registro de procesos para proyectos artísticos y culturales.
+      </p>
+      <div class="actions">
+        <a href="#blog" class="btn btn-primary">Leer el Blog / Crónicas</a>
+        <a href="#apoyar" class="btn btn-outline">Apoyar Proyecto</a>
+      </div>
+    </section>
 
-        <!-- Sección de Apoyo y Datos Bancarios -->
-        <section class="support-card">
-            <h2>Apoya nuestras campañas y proyectos</h2>
-            <p class="support-intro">
-                Si deseas respaldar el desarrollo de nuestras investigaciones y proyectos artísticos, puedes hacerlo a través de cualquiera de estas vías directas:
-            </p>
+    <!-- Sobre este espacio (sin foto de perfil) -->
+    <section class="card">
+      <h2>Sobre este espacio</h2>
+      <p>
+        Soy <strong>Gabho Castillo</strong>. Desde <strong>El Studio Documenta</strong> creo proyectos y acompaño a otros artistas en sus iniciativas culturales, estructurando ideas, documentando procesos y construyendo rutas para llevar sus proyectos a la realidad.
+      </p>
+      <p>
+        En nuestro blog compartimos crónicas, ensayos visuales, herramientas de gestión y avances de nuestras campañas culturales.
+      </p>
+    </section>
 
-            <div class="grid-payments">
-                <!-- Banco de Venezuela -->
-                <div class="pay-box">
-                    <div class="pay-title">
-                        <span class="bdv-dot"></span>
-                        Banco de Venezuela (0102)
-                    </div>
-                    <div class="pay-detail">Cuenta: <strong>01020399610000031480</strong></div>
-                    <div class="pay-detail">C.I.: <strong>V-15.129.197</strong></div>
-                    <button class="pay-action" id="btn-bdv" onclick="copiarBDV()">Copiar datos →</button>
-                </div>
+    <!-- Apoya nuestras campañas -->
+    <section class="card" id="apoyar">
+      <h2>Apoya nuestras campañas y proyectos</h2>
+      <p>
+        Si deseas respaldar el desarrollo de nuestras investigaciones y proyectos artísticos, puedes hacerlo a través de cualquiera de estas vías directas:
+      </p>
 
-                <!-- PayPal -->
-                <div class="pay-box">
-                    <div class="pay-title">PayPal</div>
-                    <div class="pay-detail">Aportes internacionales</div>
-                    <a href="https://paypal.me" target="_blank" rel="noopener noreferrer" class="pay-action">
-                        Ir a PayPal →
-                    </a>
-                </div>
+      <div class="support-grid">
+        <div class="support-box">
+          <h3>Pago Móvil (Bs.)</h3>
+          <p>Banco: TU_BANCO · C.I.: V-00.000.000<br>Tel: 0414-0000000</p>
+          <button class="support-link" onclick="copiarPagoMovil()">Copiar datos →</button>
+        </div>
 
-                <!-- Zinli -->
-                <div class="pay-box">
-                    <div class="pay-title">Zinli</div>
-                    <div class="pay-detail">Transferencia directa</div>
-                    <button class="pay-action" onclick="copiarTexto('elstudiodocumenta@gmail.com', 'Correo Zinli copiado')">
-                        elstudiodocumenta@gmail.com
-                    </button>
-                </div>
+        <div class="support-box">
+          <h3>PayPal</h3>
+          <p>Aportes internacionales</p>
+          <a href="#" target="_blank" class="support-link">Ir a PayPal →</a>
+        </div>
 
-                <!-- Binance Pay -->
-                <div class="pay-box">
-                    <div class="pay-title">Binance Pay</div>
-                    <div class="pay-detail">USDT / Cripto</div>
-                    <div class="pay-detail"><strong>ID: TU_ID_BINANCE</strong></div>
-                </div>
-            </div>
-        </section>
+        <div class="support-box">
+          <h3>Zinli</h3>
+          <p>Transferencia directa</p>
+          <p class="bold-data">correo@tudominio.com</p>
+        </div>
 
-        <!-- Pie de Página con Enlaces Directos -->
-        <footer>
-            <a href="mailto:elstudiodocumenta@https://gmail.com">elstudiodocumenta@gmail.com</a>
-            ·
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram (@the_gabho)</a>
-            <p>© 2026 El Studio Documenta · Gabho Castillo</p>
-        </footer>
-    </main>
+        <div class="support-box">
+          <h3>Binance Pay</h3>
+          <p>USDT / Cripto</p>
+          <p class="bold-data">ID: TU_ID_BINANCE</p>
+        </div>
+      </div>
+    </section>
 
-    <div id="toast" class="toast">¡Datos copiados al portapapeles!</div>
+   <footer>
+  <div class="footer-links">
+    <a href="mailto:elstudiodocumenta@gmail.com">elstudiodocumenta@gmail.com</a>
+    <span>·</span>
+    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram (@the_gabho)</a>
+  </div>
+  <div>© 2026 El Studio Documenta · Gabho Castillo</div>
+</footer>
 
-    <script>
-        function mostrarToast(mensaje) {
-            const toast = document.getElementById('toast');
-            toast.textContent = mensaje;
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2200);
-        }
+  </main>
 
-        function copiarBDV() {
-            const texto = "Banco de Venezuela (0102)\nCuenta: 01020399610000031480\nCI: 15129197";
-            navigator.clipboard.writeText(texto).then(() => {
-                const btn = document.getElementById('btn-bdv');
-                btn.textContent = "¡Datos copiados! ✓";
-                mostrarToast("Datos del Banco de Venezuela copiados");
-                setTimeout(() => {
-                    btn.textContent = "Copiar datos →";
-                }, 2500);
-            });
-        }
-
-        function copiarTexto(valor, aviso) {
-            navigator.clipboard.writeText(valor).then(() => {
-                mostrarToast(aviso);
-            });
-        }
-    </script>
+  <script>
+    function copiarPagoMovil() {
+      const datos = "Banco: Banco Venezuela 0102 | CI: V-15.129.197 | Tel: 0414-3380975";
+      navigator.clipboard.writeText(datos).then(() => {
+        alert("Datos de Pago Móvil copiados al portapapeles");
+      });
+    }
+  </script>
 
 </body>
 </html>
+ 
